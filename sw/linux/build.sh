@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 编 to2610-kvc 的镜像：工具链、OpenSBI、Linux 与根文件系统，出 build/linux/fw_payload.bin。
-# 配方是上游 kianRiscV 仓里的 buildroot 外挂（组织的 kianriscv 仓把它挂成子模块），内核与 OpenSBI 的补丁、
+# 配方是上游 kianRiscV 仓里的 buildroot 外挂（组织的 kianv 仓把它挂成子模块），内核与 OpenSBI 的补丁、
 # 内核配置、busybox 配置都原样用。这里只换六处：
 #   根文件系统只留 busybox，并嵌进内核：整份载荷放得进 Flash，不插 SD 卡也起得来
 #   设备树用本目录的 to2610-kvc.dts：片上只有一路串口、两路 SPI 与一位 GPIO
@@ -11,7 +11,7 @@
 #   内核配置加 linux.fragment 里的几项：spidev 与 FAT 是给上面那几样用的。另外两项：SBI 的早期控制台：上游的启动参数里写着 earlycon=sbi 而配置没开，
 #   串口驱动起来之前内核停在哪就一个字也看不见。根文件系统不压缩：这颗核每秒两百多万条指令，
 #   解 gzip 要二十多秒，照原样拷只要一两秒，Flash 也放得下
-# 用法：build.sh [<kianriscv 仓>]，默认与本仓并排的 ../kianriscv
+# 用法：build.sh [<kianv 仓>]，默认与本仓并排的 ../kianv
 # 宿主的 GCC 到了 15 就改用 docker.sh，它在容器里跑这个脚本
 #
 # 在这一颗上加东西的芯片（to2610-npu 多一个引擎）不改这份脚本，从环境给：
@@ -26,9 +26,9 @@
 set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd)
 R=$(cd "$H/../.." && pwd)
-K=$(realpath "${1:-$R/../kianriscv}")
+K=$(realpath "${1:-$R/../kianv}")
 S=$K/third_party/kianriscv/linux_socs/kianv_mc_rv32ima_sv32/os/linux/buildroot-kianv-soc/bldroot
-[ -d "$S" ] || { echo "找不到上游配方 $S：kianriscv 仓的子模块取了吗"; exit 1; }
+[ -d "$S" ] || { echo "找不到上游配方 $S：kianv 仓的子模块取了吗"; exit 1; }
 # 上游配方钉的 buildroot 提交
 REV=256aa8ed85f8fd65ea0f0f242adb55f95a13eb2b
 W=${TO2610_OUT:-$R/build/linux}
