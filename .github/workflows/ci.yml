@@ -10,7 +10,7 @@ on:
         default: ''
 jobs:
   ip:
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:
@@ -24,7 +24,7 @@ jobs:
       keep: build/ckpt
   linux-sdcard:
     needs: ip
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:
@@ -37,7 +37,7 @@ jobs:
       stage: linux-sdcard
   linux-network:
     needs: ip
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:
@@ -50,7 +50,7 @@ jobs:
       stage: linux-network
   linux-netjoin:
     needs: ip
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:
@@ -64,7 +64,7 @@ jobs:
       stage: linux-netjoin
   linux-netinet:
     needs: ip
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:
@@ -78,7 +78,7 @@ jobs:
       stage: linux-netinet
   linux-apps:
     needs: ip
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:
@@ -91,7 +91,7 @@ jobs:
       stage: linux-apps
   linux-gpu:
     needs: ip
-    uses: Tape-Out/.github/.github/workflows/ip.yml@main
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
     with:

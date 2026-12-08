@@ -15,7 +15,7 @@ contract:
     aw: 32
     dw: 32
 deps:
-  gf180mcu-kianv-rv32ima-sv32: ^0.1
+  kianv-soc: ^0.1
   to2610-router: ^0.1
   to2610-gpu: ^0.1
 asic:
